@@ -32,63 +32,67 @@ export default function RecordDetailPage() {
     );
   }
 
+  const rows: [string, string][] = [
+    ["Name", record.name],
+    ["Gender", record.gender],
+    ["Date of Birth", replaceHyphenWithSlash(record.datebirth)],
+    ["Nationality", record.nationality],
+    ["Registration NO.", record.registrationnumber],
+    ["ID/Passport No.", record.id],
+    ["Major", record.major],
+    ["Degrees Awarded", record.degree],
+    ["Total Credits for Completion", record.totalcredits],
+    ["Grade Point Average (GPA)", record.gpa],
+    [
+      "Date of Attendance & Date of Graduation",
+      `${replaceHyphenWithSlash(record.dateofattendence)} -- ${replaceHyphenWithSlash(record.dateofgraduation)}`,
+    ],
+  ];
+
   return (
-    <div
-      className="max-w-[800px] mx-auto bg-white shadow-md mt-8 mb-8 p-5"
-      style={{ boxShadow: "0 0 10px rgba(0,0,0,0.1)" }}
-    >
-      <h1 className="text-center text-[#333] font-bold text-2xl mb-3">
+    <div className="max-w-[800px] mx-auto bg-white shadow-md my-4 md:my-8 mx-4 md:mx-auto p-4 md:p-5 rounded">
+      <h1 className="text-center text-[#333] font-bold text-xl md:text-2xl mb-3">
         Student&apos;s Registration Information
       </h1>
 
-      <div className="flex flex-col md:flex-row gap-5">
+      {/* Profile section — stack photo + table on mobile */}
+      <div className="flex flex-col items-center md:flex-row md:items-start gap-4 md:gap-5">
         <img
           src={record.imgperson}
           alt="Student Photo"
-          className="w-[150px] h-[200px] object-cover"
+          className="w-[120px] h-[160px] md:w-[150px] md:h-[200px] object-cover rounded"
         />
-        <table className="w-full border-collapse">
-          <tbody>
-            {[
-              ["Name", record.name],
-              ["Gender", record.gender],
-              ["Date of Birth", replaceHyphenWithSlash(record.datebirth)],
-              ["Nationality", record.nationality],
-              ["Registration NO.", record.registrationnumber],
-              ["ID/Passport No.", record.id],
-              ["Major", record.major],
-              ["Degrees Awarded", record.degree],
-              ["Total Credits for Completion", record.totalcredits],
-              ["Grade Point Average (GPA)", record.gpa],
-              [
-                "Date of Attendance & Date of Graduation",
-                `${replaceHyphenWithSlash(record.dateofattendence)} -- ${replaceHyphenWithSlash(record.dateofgraduation)}`,
-              ],
-            ].map(([label, value]) => (
-              <tr key={label}>
-                <th className="p-2.5 text-left border-b border-[#ddd] w-[40%] bg-[#f4f4f4]">
-                  {label}
-                </th>
-                <td className="p-2.5 text-left border-b border-[#ddd] w-[60%]">
-                  {value}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+
+        {/* Scrollable table on mobile */}
+        <div className="w-full overflow-x-auto">
+          <table className="w-full border-collapse min-w-[300px]">
+            <tbody>
+              {rows.map(([label, value]) => (
+                <tr key={label}>
+                  <th className="p-2 md:p-2.5 text-left border-b border-[#ddd] w-[40%] bg-[#f4f4f4] text-xs md:text-sm">
+                    {label}
+                  </th>
+                  <td className="p-2 md:p-2.5 text-left border-b border-[#ddd] w-[60%] text-xs md:text-sm break-words">
+                    {value}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <Separator className="my-4" />
 
       <div>
-        <h3 className="text-lg font-semibold text-primary mb-3">
+        <h3 className="text-base md:text-lg font-semibold text-primary mb-3">
           Student&apos;s Score Information
         </h3>
-        <img src={record.imgscore} alt="Score Sheet" className="max-w-full" />
+        <img src={record.imgscore} alt="Score Sheet" className="max-w-full rounded" />
       </div>
 
-      <div className="mt-6">
-        <Button variant="outline" onClick={() => router.push("/inquery")}>
+      <div className="mt-6 flex justify-center md:justify-start">
+        <Button variant="outline" onClick={() => router.push("/inquery")} className="w-full sm:w-auto">
           Back to Search
         </Button>
       </div>

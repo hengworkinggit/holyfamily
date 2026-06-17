@@ -4,37 +4,23 @@ const sections = [
   {
     title: "Music Center",
     description:
-      "The Music Center at Holy Family College is a vibrant hub of artistic expression and musical education. Featuring state-of-the-art practice rooms, performance halls, and recording studios, it nurtures talent across various genres. With dedicated faculty and diverse programs, students explore composition, performance, and music technology. The center hosts regular concerts, workshops, and collaborations, fostering a dynamic community of musicians and music lovers.",
-    img: "/music_centre.png",
+      "The Music Center at Holyfamily College is a vibrant hub of artistic expression and musical education. Featuring state-of-the-art practice rooms, performance halls, and recording studios, it nurtures talent across various genres. With dedicated faculty and diverse programs, students explore composition, performance, and music technology. The center hosts regular concerts, workshops, and collaborations, fostering a dynamic community of musicians and music lovers.",
     align: "right",
+    img: "/music_centre.png",
   },
   {
     title: "Library",
     description:
-      "The Holy Family College Library is a vibrant hub of knowledge and learning. With its extensive collection of books, digital resources, and quiet study spaces, it caters to diverse academic needs. The library offers modern technology, expert librarians, and collaborative areas, fostering an environment of intellectual growth and research excellence. It stands as a cornerstone of the college's commitment to academic success and lifelong learning.",
-    img: "/Library.png",
+      "The Holyfamily College Library is a vibrant hub of knowledge and learning. With its extensive collection of books, digital resources, and quiet study spaces, it caters to diverse academic needs. The library offers modern technology, expert librarians, and collaborative areas, fostering an environment of intellectual growth and research excellence. It stands as a cornerstone of the college's commitment to academic success and lifelong learning.",
     align: "left",
+    img: "/Library.png",
   },
   {
     title: "Campus Life",
     description:
-      "Holy Family College offers a vibrant campus experience, blending academic excellence with a close-knit community. Students enjoy modern residence halls, diverse dining options, and numerous student organizations. From athletics to the arts, there are endless opportunities for personal growth, leadership development, and making lifelong friendships in a supportive, faith-filled environment.",
+      "Holy Family College offers a vibrant campus experience, blending academic excellence with a close-knit community. Students enjoy a range of activities, from clubs and sports to cultural events. The picturesque campus fosters personal growth and lifelong friendships. With modern facilities, cozy dorms, and a supportive atmosphere, students find a perfect balance between study and social life, creating unforgettable memories throughout their college journey.",
+    align: "right",
     img: "/campuslife.png",
-    align: "right",
-  },
-  {
-    title: "Dining",
-    description:
-      "Our dining services provide a variety of nutritious and delicious meal options to suit every palate. From the main dining hall to cozy cafes across campus, students enjoy fresh, locally sourced ingredients and diverse cuisines. Meal plans are designed to be flexible and accommodating to various dietary needs and preferences.",
-    img: "/dining.png",
-    align: "left",
-  },
-  {
-    title: "Student Dormitories",
-    description:
-      "Our residence halls offer a comfortable and supportive living environment that feels like home. With modern amenities, study lounges, and community spaces, students build lasting friendships and create memories that extend well beyond the classroom. Each hall is staffed with dedicated resident advisors who foster a safe and inclusive community.",
-    img: "/student_dormitories.png",
-    align: "right",
   },
 ];
 
@@ -42,78 +28,66 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Banner */}
-      <section className="relative w-full">
-        <div className="flex flex-col sm:flex-row justify-center px-2 py-4 gap-2">
-          <div className="w-full sm:w-1/3 px-2 mb-4">
-            <Image
-              src="/campus1.png"
-              alt="Holy Family College Campus"
-              width={640}
-              height={380}
-              className="w-full h-auto rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300"
-            />
-          </div>
-          <div className="w-full sm:w-1/3 px-2 mb-4">
-            <Image
-              src="/campus2.png"
-              alt="Holy Family College Campus"
-              width={640}
-              height={380}
-              className="w-full h-auto rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300"
-            />
-          </div>
-          <div className="w-full sm:w-1/3 px-2 mb-4">
-            <Image
-              src="/campus3.png"
-              alt="Holy Family College Campus"
-              width={640}
-              height={380}
-              className="w-full h-auto rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300"
-            />
-          </div>
-        </div>
-      </section>
+      <div className="w-full">
+        <Image
+          src="/campus_placeholder.jpg"
+          alt="Holy Family College"
+          width={1920}
+          height={600}
+          className="w-full h-auto"
+          priority
+        />
+      </div>
 
-      {/* Stats Bar */}
-      <section className="w-full bg-[rgb(20,50,150)] py-5">
-        <div className="flex justify-around items-center max-w-[1900px] mx-auto px-5 flex-col md:flex-row">
-          {[
-            { number: "1,200+", label: "Students" },
-            { number: "85+", label: "Faculty" },
-            { number: "30+", label: "Majors" },
-            { number: "1935", label: "Founded" },
-          ].map((stat) => (
-            <div key={stat.label} className="text-center py-5 md:py-0 text-white">
-              <p className="text-5xl font-bold mb-2.5">{stat.number}</p>
-              <p className="text-base opacity-80">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Stats Bar — auto height, stacks on mobile */}
+      <div className="flex flex-col md:flex-row justify-around items-center w-full px-5 py-6 md:py-0 md:h-[200px] bg-[rgb(20,50,150)]">
+        {[
+          { number: "1885", label: "Establishment" },
+          { number: "100+", label: "Academic programmes" },
+          { number: "300+", label: "Teachers" },
+          { number: "4000+", label: "Global Students" },
+        ].map((stat) => (
+          <div key={stat.label} className="text-center px-5 py-4 md:py-0 text-white">
+            <p className="text-4xl md:text-5xl font-bold mb-1.5 md:mb-2.5">{stat.number}</p>
+            <p className="text-sm md:text-base opacity-80">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Campus Images — stack on mobile */}
+      <div className="flex flex-col sm:flex-row flex-wrap justify-center mx-2 mt-5">
+        {["/campus1.png", "/campus2.png", "/campus3.png"].map((src) => (
+          <div key={src} className="w-full sm:w-1/3 px-2 mb-4">
+            <Image
+              src={src}
+              alt="Holy Family College Campus"
+              width={640}
+              height={380}
+              className="w-full h-auto rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300"
+            />
+          </div>
+        ))}
+      </div>
 
       {/* Feature Sections */}
       {sections.map((section, index) => (
         <section key={index} className="py-8 sm:py-12">
           <div className="max-w-6xl mx-auto px-4">
-            <div
-              className={`flex flex-col ${
-                section.align === "left"
-                  ? "md:flex-row"
-                  : "md:flex-row-reverse"
-              } items-center gap-8`}
-            >
-              <div className="md:w-1/2">
-                <Image
-                  src={section.img}
-                  alt={section.title}
-                  width={600}
-                  height={400}
-                  className="w-full h-auto rounded-xl"
-                />
+            <div className="flex flex-col md:flex-row-reverse items-center gap-6 md:gap-8">
+              <div className="w-full md:w-1/2 flex justify-center">
+                <div className="w-full max-w-[600px] rounded-[10px] p-3 md:p-5 text-center">
+                  <Image
+                    src={section.img}
+                    alt={section.title}
+                    width={600}
+                    height={400}
+                    className="w-full h-auto mb-3 md:mb-5 rounded-[10px]"
+                  />
+                </div>
               </div>
-              <div className="md:w-1/2">
-                <h2 className="text-3xl font-bold mb-4">{section.title}</h2>
-                <p className="text-muted-foreground text-lg leading-relaxed">
+              <div className="w-full md:w-1/2">
+                <h2 className="text-2xl md:text-3xl font-bold mb-3 md:mb-4">{section.title}</h2>
+                <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
                   {section.description}
                 </p>
               </div>

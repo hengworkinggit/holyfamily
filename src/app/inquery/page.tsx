@@ -3,132 +3,119 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Form, FormGroup } from "@/components/ui/form";
-import type { StudentRecord } from "@/types";
+import { toast } from "sonner";
+
+function replaceSpacesWithHyphens(input: string): string {
+  return input.replace(/ /g, "_");
+}
 
 export default function InqueryPage() {
   const router = useRouter();
-  const [state, setState] = useState({ name: "", id: "" });
-  const [record, setRecord] = useState<StudentRecord[] | null>(null);
-  const [error, setError] = useState("");
+  const [name, setName] = useState("");
+  const [id, setId] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setError("");
+    if (!name || !id) return;
     setLoading(true);
 
-    const query = supabase.from("holyfamily").select();
+    const { data } = await supabase.from("holyfamily").select().eq("id", id);
 
-    if (state.name) {
-      query.or(`name.ilike.%${state.name}%,id.ilike.%${state.name}%`);
-    } else if (state.id) {
-      query.or(`id.ilike.%${state.id}%,name.ilike.%${state.id}%`);
+    if (data && data.length > 0) {
+      const rec = data[0];
+      sessionStorage.setItem(
+        "recordDetail",
+        JSON.stringify({
+          datebirth: rec.datebirth,
+          dateofattendence: rec.dateofattendence,
+          dateofgraduation: rec.dateofgraduation,
+          degree: rec.degree,
+          gender: rec.gender,
+          gpa: rec.gpa,
+          id: rec.id,
+          imgperson: rec.imgperson,
+          imgscore: rec.imgscore,
+          major: rec.major,
+          name: rec.name,
+          nationality: rec.nationality,
+          registrationnumber: rec.registrationnumber,
+          totalcredits: rec.totalcredits,
+        })
+      );
+      toast.success("Inquery Success!!");
+      router.push(`/record/${replaceSpacesWithHyphens(rec.name)}`);
     } else {
-      setLoading(false);
-      setError("Please enter a name or ID to search");
-      return;
-    }
-
-    const { data, error: queryError } = await query;
-
-    if (queryError) {
-      setError(queryError.message);
-      setRecord(null);
-    } else {
-      setRecord(data as StudentRecord[]);
+      toast.error("Inquery Failed. No data!!");
     }
 
     setLoading(false);
   }
 
-  function goToDetail(rec: StudentRecord) {
-    const slug = rec.id.replace(/\//g, "-");
-    sessionStorage.setItem("recordDetail", JSON.stringify(rec));
-    router.push(`/record/${slug}`);
-  }
-
   return (
-    <div className="max-w-4xl mx-auto px-4 py-16">
-      <h1 className="text-3xl md:text-4xl font-bold mb-2">Inquery Degree</h1>
-      <p className="text-muted-foreground mb-8 text-lg">
-        Search for a student record by name or ID.
-      </p>
+    <div className="relative w-full h-[500px] sm:h-[550px] md:h-[500px] overflow-hidden bg-gray-900">
+      {/* Background Image */}
+      <img
+        src="/combine.png"
+        alt="Holy Family College"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
 
-      <Form onSubmit={onSubmit} className="mb-8">
-        <FormGroup label="Student Name or ID">
-          <div className="flex gap-2">
-            <Input
+      {/* Dark overlay for readability on mobile */}
+      <div className="absolute inset-0 bg-black/50 md:bg-black/30" />
+
+      {/* Form — right-aligned on desktop, centered on mobile */}
+      <div className="relative z-10 h-full flex flex-col justify-center items-center md:items-end px-4 md:pr-16 lg:pr-32">
+        <form
+          onSubmit={onSubmit}
+          className="w-full max-w-sm md:max-w-md lg:max-w-lg"
+        >
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6 text-center md:text-right">
+            Check Your Degree Here
+          </h1>
+
+          {/* Name */}
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-white mb-1">
+              Name <span className="text-red-400">*</span>
+            </label>
+            <input
               type="text"
-              placeholder="Enter student name or ID..."
-              value={state.name}
-              onChange={(e) =>
-                setState({ ...state, name: e.target.value, id: e.target.value })
-              }
-              className="max-w-md rounded-full"
-              autoComplete="off"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Enter your name"
+              required
+              className="w-full px-4 py-3 rounded-full text-base bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400"
             />
-            <Button type="submit" disabled={loading} size="sm">
-              {loading ? "Searching..." : "Search"}
-            </Button>
           </div>
-        </FormGroup>
-      </Form>
 
-      {error && (
-        <p className="text-destructive text-sm mb-4">{error}</p>
-      )}
+          {/* ID */}
+          <div className="mb-6">
+            <label className="block text-sm font-medium text-white mb-1">
+              ID <span className="text-red-400">*</span>
+            </label>
+            <input
+              type="text"
+              value={id}
+              onChange={(e) => setId(e.target.value)}
+              placeholder="Enter your ID"
+              required
+              className="w-full px-4 py-3 rounded-full text-base bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+            />
+          </div>
 
-      {record && record.length > 0 && (
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse">
-            <thead>
-              <tr>
-                <th className="p-3 text-left border-b bg-muted font-semibold">
-                  Name
-                </th>
-                <th className="p-3 text-left border-b bg-muted font-semibold">
-                  ID
-                </th>
-                <th className="p-3 text-left border-b bg-muted font-semibold">
-                  Major
-                </th>
-                <th className="p-3 text-left border-b bg-muted font-semibold">
-                  Degree
-                </th>
-                <th className="p-3 text-left border-b bg-muted font-semibold">
-                  Action
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {record.map((rec, i) => (
-                <tr key={i} className="hover:bg-muted/50">
-                  <td className="p-3 border-b">{rec.name}</td>
-                  <td className="p-3 border-b">{rec.id}</td>
-                  <td className="p-3 border-b">{rec.major}</td>
-                  <td className="p-3 border-b">{rec.degree}</td>
-                  <td className="p-3 border-b">
-                    <Button
-                      variant="link"
-                      size="xs"
-                      onClick={() => goToDetail(rec)}
-                    >
-                      View Details
-                    </Button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {record && record.length === 0 && (
-        <p className="text-muted-foreground">No records found.</p>
-      )}
+          {/* Button */}
+          <div className="flex justify-center md:justify-start">
+            <button
+              type="submit"
+              disabled={loading}
+              className="px-8 py-3 rounded-full text-white font-semibold text-base bg-[#f1c40f] hover:bg-[#e67e22] transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loading ? "Searching..." : "Inquery"}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
