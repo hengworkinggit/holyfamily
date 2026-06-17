@@ -28,3 +28,10 @@ logs
 .vercel
 
 .output
+
+.omc/
+.claude/
+.serena/
+.codegraph/
+.next/
+
