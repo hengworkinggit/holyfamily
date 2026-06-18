@@ -73,7 +73,13 @@ export default function HomePage() {
       {sections.map((section, index) => (
         <section key={index} className="py-8 sm:py-12">
           <div className="max-w-6xl mx-auto px-4">
-            <div className="flex flex-col md:flex-row-reverse items-center gap-6 md:gap-8">
+            <div
+              className={`flex flex-col ${
+                section.align === "left"
+                  ? "md:flex-row"
+                  : "md:flex-row-reverse"
+              } items-center gap-6 md:gap-8`}
+            >
               <div className="w-full md:w-1/2 flex justify-center">
                 <div className="w-full max-w-[600px] rounded-[10px] p-3 md:p-5 text-center">
                   <Image
